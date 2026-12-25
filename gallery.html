@@ -382,13 +382,13 @@
         });
 
         // Gallery data by folder/year
-        const artworks = Array.from({ length: 25 }, (_, i) => ({
+        const artworks = Array.from({ length: 32 }, (_, i) => ({
             src: `images/2026/${i + 1}.jpg`,
             title: `Artwork #${i + 1}`,
             year: 2026
         }));
 
-        const years = ['All', 2026, 2025];
+        const years = ['All', 2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015];
         const filterBar = document.getElementById('filterBar');
         const galleryGrid = document.getElementById('galleryGrid');
         const lightbox = document.getElementById('lightbox');
