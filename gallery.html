@@ -117,9 +117,37 @@
             box-shadow: 0 10px 25px rgba(64, 46, 50, 0.3);
         }
 
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin: 2.5rem auto 0;
+            padding: 0 5%;
+        }
+        .filter-btn {
+            background-color: var(--white);
+            color: var(--dark-brown);
+            border: 2px solid var(--yellow);
+            padding: 0.45rem 1.3rem;
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: var(--dark-brown);
+            border-color: var(--dark-brown);
+            color: var(--yellow);
+        }
+
         /* Gallery Grid */
         .gallery-section {
-            padding: 3.5rem 5% 5rem;
+            padding: 2.5rem 5% 5rem;
             max-width: 1300px;
             margin: 0 auto;
         }
@@ -149,11 +177,28 @@
         }
         .gallery-info {
             padding: 0.9rem 1.2rem;
-            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
         .gallery-info h3 {
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             color: var(--dark-brown);
+        }
+        .year-badge {
+            background-color: var(--yellow);
+            color: var(--dark-brown);
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .empty-msg {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--light-brown);
+            font-style: italic;
         }
 
         /* Lightbox Modal */
@@ -195,6 +240,34 @@
             cursor: pointer;
             line-height: 1;
         }
+        .lightbox-prev,
+        .lightbox-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(64, 46, 50, 0.75);
+            color: var(--yellow);
+            border: 2px solid var(--yellow);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 2rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.2s;
+            user-select: none;
+        }
+        .lightbox-prev:hover,
+        .lightbox-next:hover {
+            background: var(--yellow);
+            color: var(--dark-brown);
+            transform: translateY(-50%) scale(1.1);
+        }
+        .lightbox-prev { left: 20px; }
+        .lightbox-next { right: 20px; }
 
         /* Footer */
         footer {
@@ -268,18 +341,23 @@
         <a href="index.html" class="btn btn-primary">← Back to Home</a>
     </header>
 
+    <!-- Year Filters -->
+    <div class="filter-bar" id="filterBar"></div>
+
     <!-- Gallery Grid -->
     <main class="gallery-section">
         <div class="gallery-grid" id="galleryGrid"></div>
     </main>
 
     <!-- Lightbox Modal -->
-    <div class="lightbox" id="lightbox">
-        <span class="lightbox-close" id="lightboxClose">&times;</span>
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <span class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</span>
+        <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous image">&#8249;</button>
         <div class="lightbox-content">
             <img id="lightboxImg" src="" alt="Full view">
             <div class="lightbox-caption" id="lightboxCaption"></div>
         </div>
+        <button class="lightbox-next" id="lightboxNext" aria-label="Next image">&#8250;</button>
     </div>
 
     <!-- Footer -->
@@ -303,39 +381,110 @@
             });
         });
 
-        // Automatically load images/1.jpg through images/25.jpg
-        const totalImages = 25;
+        // Gallery data by folder/year
+        const artworks = Array.from({ length: 25 }, (_, i) => ({
+            src: `images/2026/${i + 1}.jpg`,
+            title: `Artwork #${i + 1}`,
+            year: 2026
+        }));
+
+        const years = ['All', 2026, 2025];
+        const filterBar = document.getElementById('filterBar');
         const galleryGrid = document.getElementById('galleryGrid');
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = document.getElementById('lightboxImg');
         const lightboxCaption = document.getElementById('lightboxCaption');
         const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
 
-        for (let i = 1; i <= totalImages; i++) {
-            const card = document.createElement('div');
-            card.className = 'gallery-card';
-            const imgPath = `images/${i}.jpg`;
+        let currentList = artworks;
+        let currentIndex = 0;
 
-            card.innerHTML = `
-                <img src="${imgPath}" alt="Artwork ${i}" loading="lazy">
-                <div class="gallery-info">
-                    <h3>Artwork #${i}</h3>
-                </div>
-            `;
-
-            card.addEventListener('click', () => {
-                lightboxImg.src = imgPath;
-                lightboxCaption.textContent = `Artwork #${i}`;
-                lightbox.classList.add('active');
+        // Build year filter buttons
+        years.forEach(yr => {
+            const btn = document.createElement('button');
+            btn.className = 'filter-btn' + (yr === 'All' ? ' active' : '');
+            btn.textContent = yr;
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderGallery(yr === 'All' ? artworks : artworks.filter(a => a.year === yr));
             });
+            filterBar.appendChild(btn);
+        });
 
-            galleryGrid.appendChild(card);
+        function renderGallery(list) {
+            currentList = list;
+            galleryGrid.innerHTML = '';
+            if (list.length === 0) {
+                galleryGrid.innerHTML = '<p class="empty-msg">No artworks uploaded for this year yet. Check back soon!</p>';
+                return;
+            }
+            list.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'gallery-card';
+                card.innerHTML = `
+                    <img src="${item.src}" alt="${item.title}" loading="lazy">
+                    <div class="gallery-info">
+                        <h3>${item.title}</h3>
+                        <span class="year-badge">${item.year}</span>
+                    </div>
+                `;
+                card.addEventListener('click', () => openLightbox(index));
+                galleryGrid.appendChild(card);
+            });
         }
 
-        lightboxClose.addEventListener('click', () => lightbox.classList.remove('active'));
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) lightbox.classList.remove('active');
+        function openLightbox(index) {
+            currentIndex = index;
+            const item = currentList[currentIndex];
+            lightboxImg.src = item.src;
+            lightboxCaption.textContent = `${item.title} (${item.year}) — ${currentIndex + 1} / ${currentList.length}`;
+            lightbox.classList.add('active');
+            lightbox.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            lightbox.setAttribute('aria-hidden', 'true');
+        }
+
+        function showPrev() {
+            if (!currentList.length) return;
+            currentIndex = (currentIndex - 1 + currentList.length) % currentList.length;
+            openLightbox(currentIndex);
+        }
+
+        function showNext() {
+            if (!currentList.length) return;
+            currentIndex = (currentIndex + 1) % currentList.length;
+            openLightbox(currentIndex);
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxPrev.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showPrev();
         });
+        lightboxNext.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showNext();
+        });
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'ArrowRight') showNext();
+            if (e.key === 'ArrowLeft') showPrev();
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Initial render
+        renderGallery(artworks);
     </script>
 </body>
 </html>
