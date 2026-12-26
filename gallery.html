@@ -336,7 +336,7 @@
 
     <!-- Hero Header -->
     <header class="gallery-hero">
-        <h1>Art & Creative Gallery</h1>
+        <h1>Art &amp; Creative Gallery</h1>
         <p>A collection of my watercolor pieces, portraits, digital illustrations, and creative designs.</p>
         <a href="index.html" class="btn btn-primary">← Back to Home</a>
     </header>
@@ -362,7 +362,7 @@
 
     <!-- Footer -->
     <footer>
-        <p>© 2026 Ederlyn Sarmiento — Made with 💛 & code!</p>
+        <p>© 2026 Ederlyn Sarmiento — Made with 💛 &amp; code!</p>
         <p>Galatians 5:13</p>
         <a href="privacy.html">Privacy Policy</a>
     </footer>
@@ -381,44 +381,44 @@
             });
         });
 
-      // 2026 Artworks (images/2026/1.jpg to 32.jpg)
+        // 2026 Artworks (images/2026/1.jpg to 32.jpg)
         const artworks2026 = Array.from({ length: 32 }, (_, i) => ({
             src: `images/2026/${i + 1}.jpg`,
             title: `Artwork #${i + 1}`,
             year: 2026
         }));
 
-     // 2025 General Artworks (images/2025/1.jpg to 30)
-        const artworks2026 = Array.from({ length: 30 }, (_, i) => ({
+        // 2025 General Artworks (images/2025/1.jpg to 50.jpg — complete, includes 12.jpg)
+        const artworks2025 = Array.from({ length: 50 }, (_, i) => ({
             src: `images/2025/${i + 1}.jpg`,
-            title: `Artwork #${i + 1}`,
+            title: `2025 Artwork #${i + 1}`,
             year: 2025
         }));
-                // 2025 Mini-Portraits (images/2025/MINI-PORTRAIT/1.jpg to 52.jpg)
-                const miniPortraits2025 = Array.from({ length: 52 }, (_, i) => ({
-                    src: `images/2025/MINI-PORTRAIT/${i + 1}.jpg`,
-                    title: `Mini-Portrait #${i + 1}`,
-                    year: 2025
-                    }));
 
-     // 2024 General Artworks (images/2025/1.jpg to 30)
-        const artworks2026 = Array.from({ length: 30 }, (_, i) => ({
-            src: `images/2024/${i + 1}.jpg`,
-            title: `Artwork #${i + 1}`,
-            year: 2024
-            }));
-        
-                // 2024 Mini-Portraits (images/2024/CRAFTS/1.jpg to 16.jpg)
-                const miniPortraits2025 = Array.from({ length: 16 }, (_, i) => ({
-                    src: `images/2024/CRAFTS/${i + 1}.jpg`,
-                    title: `CRAFTS #${i + 1}`,
-                    year: 2024
-                }));
+        // 2025 Mini-Portraits (images/2025/MINI-PORTRAIT/1.jpg to 52.jpg)
+        const miniPortraits2025 = Array.from({ length: 52 }, (_, i) => ({
+            src: `images/2025/MINI-PORTRAIT/${i + 1}.jpg`,
+            title: `Mini-Portrait #${i + 1}`,
+            year: 2025
+        }));
 
-
+        // 2024 down to 2015 (images/YEAR/1.jpg to 50.jpg, no subfolders)
+        const olderYears = [2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015];
+        const olderArtworks = olderYears.flatMap(year =>
+            Array.from({ length: 50 }, (_, i) => ({
+                src: `images/${year}/${i + 1}.jpg`,
+                title: `${year} Artwork #${i + 1}`,
+                year: year
+            }))
+        );
 
         // Combine all artworks
-        const artworks = [...artworks2026, ...artworks2025, ...miniPortraits2025];
+        const artworks = [
+            ...artworks2026,
+            ...artworks2025,
+            ...miniPortraits2025,
+            ...olderArtworks
+        ];
 
         const years = ['All', 2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015];
         const filterBar = document.getElementById('filterBar');
@@ -457,7 +457,7 @@
                 const card = document.createElement('div');
                 card.className = 'gallery-card';
                 card.innerHTML = `
-                    <img src="${item.src}" alt="${item.title}" loading="lazy">
+                    <img src="${item.src}" alt="${item.title}" loading="lazy" onerror="this.closest('.gallery-card').style.display='none'">
                     <div class="gallery-info">
                         <h3>${item.title}</h3>
                         <span class="year-badge">${item.year}</span>
@@ -517,7 +517,6 @@
 
         // Initial render
         renderGallery(artworks);
-            <img src="${item.src}" alt="${item.title}" loading="lazy" onerror="this.closest('.gallery-card').style.display='none'">
     </script>
 </body>
 </html>
