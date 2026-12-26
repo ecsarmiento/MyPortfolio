@@ -168,19 +168,6 @@
             object-position: center top;
             border-radius: 50%;
         }
-        .avatar-placeholder {
-            width: 350px;
-            height: 350px;
-            border-radius: 50%;
-            background-color: var(--yellow);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-size: 5rem;
-            color: var(--dark-brown);
-            font-weight: 700;
-        }
         /* Section Base */
         section {
             padding: 5rem 5%;
@@ -260,7 +247,6 @@
             font-size: 0.9rem;
             font-weight: 600;
         }
-        /* Hide extra skill tags until expanded */
         .skill-card:not(.expanded) .skill-tags .tag:nth-child(n+7) {
             display: none;
         }
@@ -349,14 +335,7 @@
             color: var(--dark-brown);
             font-size: 1.3rem;
         }
-        /* Portfolio — 3 columns, each card has 3 inner divs */
-        .portfolio-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-        }
+        /* Portfolio Card */
         .portfolio-card {
             background-color: var(--white);
             border-radius: 12px;
@@ -375,7 +354,6 @@
             text-decoration: none;
             height: 100%;
         }
-        /* --- The 3 inner divs --- */
         .card-icon {
             background-color: var(--pale-yellow);
             padding: 1.8rem 1rem;
@@ -394,9 +372,6 @@
             color: var(--light-brown);
             font-weight: 400;
         }
-        .portfolio-card a:hover .card-title {
-            color: var(--light-brown);
-        }
         /* Contact */
         .contact-content {
             max-width: 700px;
@@ -406,15 +381,6 @@
         .contact-item {
             margin: 1rem 0;
             font-size: 1.1rem;
-        }
-        .contact-item a {
-            color: var(--dark-brown);
-            text-decoration: none;
-            border-bottom: 2px solid var(--yellow);
-            transition: color 0.3s;
-        }
-        .contact-item a:hover {
-            color: var(--light-brown);
         }
         .social-links {
             margin-top: 2rem;
@@ -446,12 +412,6 @@
             text-decoration: underline;
         }
         /* Responsive */
-        @media (max-width: 900px) {
-            .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (max-width: 560px) {
-            .portfolio-grid { grid-template-columns: 1fr; }
-        }
         @media (max-width: 768px) {
             .nav-links {
                 position: absolute;
@@ -483,11 +443,6 @@
                 width: 280px;
                 height: 280px;
             }
-            .avatar-placeholder {
-                width: 260px;
-                height: 260px;
-                font-size: 3.5rem;
-            }
             .timeline::before {
                 left: 15px;
             }
@@ -512,7 +467,7 @@
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#education">Education</a></li>
                 <li><a href="#achievements">Achievements</a></li>
-                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="web.html">Web Portfolio</a></li>
                 <li><a href="gallery.html">Gallery</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -533,7 +488,7 @@
                 <p class="tagline"><small><em>"Where technology becomes art, and art inspires learning!"</em></small></p>
                 <p>A passionate educator blending technology, art, and innovation to inspire learners. From Information Systems to classrooms in the Philippines and Thailand — making learning fun, accessible, and meaningful.</p>
                 <a href="#contact" class="btn btn-primary">Let's Connect</a>
-                <a href="#experience" class="btn btn-secondary">View My Work</a>
+                <a href="web.html" class="btn btn-secondary">View Web Portfolio</a>
             </div>
             <div class="hero-visual fade-in">
                 <div class="avatar-circle">
@@ -556,7 +511,8 @@
                 Through paper, craft, and vibrant hues,<br>
                 My spirit wakes, and life renews—<br>
                 Where every line sets me free,<br>
-                And art becomes the voice in me. </p>
+                And art becomes the voice in me.
+            </p>
         </div>
     </section>
 
@@ -742,20 +698,20 @@
     <section id="experience">
         <h2 class="section-title fade-in">Work Experience</h2>
         <div class="timeline">
-             <div class="timeline-item fade-in">
+            <div class="timeline-item fade-in">
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
-                        <h3>Computer Science Teacher</h3>
-                        <p class="timeline-period"><a href="https://stmarks.ac.th" target="_blank" style="color:inherit; border-bottom: 1px solid var(--yellow);">St. Mark Australian International School (SMAIS)</a>, Bangkok, Thailand | SY 2026 – 2027</p>
-                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <h3>Computer Science Teacher</h3>
+                    <p class="timeline-period"><a href="https://stmarks.ac.th" target="_blank" style="color:inherit; border-bottom: 1px solid var(--yellow);">St. Mark Australian International School (SMAIS)</a>, Bangkok, Thailand | SY 2026 – 2027</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
                         <li>Teach ICT and Digital Technologies across primary and secondary grade levels</li>
                         <li>Support school IT administration and classroom technology integration</li>
                         <li>Design and deliver engaging, hands-on lessons in coding, digital literacy, and responsible tech use</li>
                         <li>Guide students through project-based learning, creative digital tasks, and problem-solving activities</li>
                         <li>Manage classroom digital platforms, learning resources, and student accounts</li>
-                         </ul>
-                    </div>
-                </div>                       
+                    </ul>
+                </div>
+            </div>
             <div class="timeline-item fade-in">
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
@@ -773,7 +729,8 @@
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
                     <h3>Primary Mathematics Teacher</h3>
-                   <p class="timeline-period"><a href="https://www.jindaporn.ac.th" target="_blank" style="color:inherit; border-bottom: 1px solid var(--yellow);">โรงเรียนจินดาพร (Jindaporn School)</a>, Bangkok, Thailand | SY 2024 – 2026</p>
+                    <p class="timeline-period"><a href="https://www.jindaporn.ac.th" target="_blank" style="color:inherit; border-bottom: 1px solid var(--yellow);">โรงเรียนจินดาพร (Jindaporn School)</a>, Bangkok, Thailand | SY 2024 – 2026</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
                         <li>Assessed student progress and provided targeted support to diverse learners</li>
                         <li>Collaborated with colleagues to enhance the learning environment</li>
                     </ul>
@@ -795,7 +752,7 @@
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
                     <h3>JHS &amp; SHS ICT Teacher</h3>
-                   <p class="timeline-period"><a href="https://clarendoncollege.edu.ph" target="_blank" style="color:inherit; border-bottom: 1px solid var(--yellow);">Clarendon College</a> Oriental Mindoro, Philippines | SY 2020 – 2023</p>
+                    <p class="timeline-period"><a href="https://clarendoncollege.edu.ph" target="_blank" style="color:inherit; border-bottom: 1px solid var(--yellow);">Clarendon College</a> Oriental Mindoro, Philippines | SY 2020 – 2023</p>
                     <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
                         <li>Taught HTML, CSS, JavaScript, Java, C++, and Arduino programming</li>
                         <li>Managed computer laboratories and performed basic troubleshooting and maintenance</li>
@@ -844,106 +801,29 @@
         </ul>
     </section>
 
-    <!-- Website Portfolio -->
+    <!-- Website Portfolio Link Section -->
     <section id="portfolio">
-        <h2 class="section-title fade-in">Website Portfolio</h2>
-        <div class="portfolio-grid fade-in">
+        <h2 class="section-title fade-in">Explore My Work</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 360px)); gap: 1.5rem; justify-content: center;" class="fade-in">
             <div class="portfolio-card">
-                <a href="https://draw.edscodehub.com/">
-                    <div class="card-icon">🎨</div>
-                    <div class="card-title">Arts Studio Drawing Simulation</div>
-                    <div class="card-desc">Interactive drawing and coloring practice tool</div>
+                <a href="web.html">
+                    <div class="card-icon">🌐</div>
+                    <div class="card-title">Website Portfolio</div>
+                    <div class="card-desc">Explore all my interactive web apps, games, simulators, and classroom tools</div>
                 </a>
             </div>
             <div class="portfolio-card">
-                <a href="http://beebot.edscodehub.com/">
-                    <div class="card-icon">🐝</div>
-                    <div class="card-title">BeeBot</div>
-                    <div class="card-desc">Interactive bot tool for teachers and students</div>
-                </a>
-            </div>
-            <div class="portfolio-card">
-                <a href="https://clarendon-college.my.canva.site/cashstudy">
-                    <div class="card-icon">💵</div>
-                    <div class="card-title">CashStudy</div>
-                    <div class="card-desc">Explore money and flags from five continents and play friendly games</div>
-                </a>
-            </div>
-            <div class="portfolio-card">
-                <a href="http://dog.edscodehub.com/">
-                    <div class="card-icon">🐶</div>
-                    <div class="card-title">Dog Hub</div>
-                    <div class="card-desc">Your all-in-one playground. Play Flappy Pup, check safe foods, match with your dream breed, &amp; share your furry bff with the pack.</div>
-                </a>
-            </div>
-            <div class="portfolio-card">
-                <a href="https://clarendon-college.my.canva.site/dahc01akxxo">
-                    <div class="card-icon">🗣️</div>
-                    <div class="card-title">Early Literacy &amp; Sounds</div>
-                    <div class="card-desc">Ideal for kindergarten or pre-K curriculum folders.</div>
-                </a>
-            </div>
-            <div class="portfolio-card">
-                <a href="https://facts.edscodehub.com">
-                    <div class="card-icon">🤯</div>
-                    <div class="card-title">FACTS by ederlyncs</div>
-                    <div class="card-desc">A funny, interactive fun facts playground for teens! Play No Cap or Cap?, vote on bizarre Would You Rather dilemmas, create meme cards, &amp; hunt for hidden secret menus.</div>
-                </a>
-            </div>
-            <div class="portfolio-card">
-                <a href="https://eden.edscodehub.com/garden-of-eden">
-                    <div class="card-icon">🎮</div>
-                    <div class="card-title">Garden of Eden</div>
-                    <div class="card-desc">An interactive botanical playground where you can explore exotic plants, brew healing teas, grow a virtual flower, &amp; test your knowledge with trivia and memory games.</div>
-                </a>
-            </div>
-            <div class="portfolio-card">
-                <a href="https://ecsarmiento.github.io/david-lesson/" target="_blank">
-                    <div class="card-icon">✝️</div>
-                    <div class="card-title">Lesson: David in the Bible</div>
-                    <div class="card-desc">Bible study lesson on the life of David</div>
-                </a>
-            </div>
-            <div class="portfolio-card">
-                <a href="https://ecsarmiento.github.io/EdsArduino/" target="_blank">
-                    <div class="card-icon">🤖</div>
-                    <div class="card-title">My Arduino Kit Lab simulator</div>
-                    <div class="card-desc">Study Arduino Kit Lab simulator</div>
-                </a>
-            </div>
-            <div class="portfolio-card">
-                <a href="https://seedsofkindness.my.canva.site/binary-practice-simulator" target="_blank">
-                    <div class="card-icon">0️⃣1️⃣🔢</div>
-                    <div class="card-title">Oh Binary simulator</div>
-                    <div class="card-desc">Study Binary!</div>
-                </a>
-            </div>
-            <div class="portfolio-card">
-                <a href="https://www.canva.com/design/DAHc1Zs2nao/4BINfTyvP8c2sg6szX5GUg/view?utm_content=DAHc1Zs2nao&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hef83610592">
-                    <div class="card-icon">🇹🇭</div>
-                    <div class="card-title">Thai App: Learn Thai easily!</div>
-                    <div class="card-desc">Test it out with a quick demo account (User: admin | Pass: admin)</div>
-                </a>
-            </div>
-            <div class="portfolio-card">
-                <a href="https://ecsarmiento.github.io/oxford-quiz/" target="_blank">
-                    <div class="card-icon">📚</div>
-                    <div class="card-title">Unli Oxford Quiz</div>
-                    <div class="card-desc">Test your knowledge with a fun interactive quiz</div>
-                </a>
-            </div>
-            <div class="portfolio-card">
-                <a href="https://ecsarmiento.github.io/SampleGames/">
-                    <div class="card-icon">🔢</div>
-                    <div class="card-title">Your Number!</div>
-                    <div class="card-desc">A collection of browser-based mini number games</div>
+                <a href="gallery.html">
+                    <div class="card-icon">🖼️</div>
+                    <div class="card-title">Art Gallery</div>
+                    <div class="card-desc">A showcase of my artwork, paintings, and creative designs</div>
                 </a>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact">
+    <section id="contact" class="skills">
         <h2 class="section-title fade-in">Get In Touch</h2>
         <div class="contact-content fade-in">
             <p class="contact-item">Philippines</p>
@@ -953,13 +833,6 @@
                 <a href="https://web.facebook.com/TeacherEd" target="_blank">🌐 Facebook</a>
                 <a href="https://www.instagram.com/portraitartist_080808" target="_blank">📷 Instagram</a>
             </div>
-        </div>
-        <div class="portfolio-card" style="max-width: 360px; margin: 2.5rem auto 0;">
-            <a href="gallery.html">
-                <div class="card-icon">🖼️</div>
-                <div class="card-title">Gallery</div>
-                <div class="card-desc">A showcase of my artwork, paintings, and creative designs</div>
-            </a>
         </div>
     </section>
 
@@ -972,19 +845,16 @@
 
     <!-- JavaScript -->
     <script>
-        // Mobile menu toggle
         const menuToggle = document.getElementById('menuToggle');
         const navLinks = document.getElementById('navLinks');
         menuToggle.addEventListener('click', () => {
             navLinks.classList.toggle('active');
         });
-        // Close menu when clicking a link
         navLinks.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
                 navLinks.classList.remove('active');
             });
         });
-        // Fade-in animation on scroll
         const fadeElements = document.querySelectorAll('.fade-in');
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -995,7 +865,6 @@
         }, { threshold: 0.1 });
         fadeElements.forEach(el => observer.observe(el));
 
-        // Collapsible skill cards (show 6 tags by default)
         const MAX_VISIBLE_TAGS = 6;
         document.querySelectorAll('.skill-card').forEach(card => {
             const tags = card.querySelectorAll('.skill-tags .tag');
