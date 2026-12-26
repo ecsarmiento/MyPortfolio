@@ -388,21 +388,34 @@
             year: 2026
         }));
 
-        // 2025 Mini-Portraits (images/2025/MINI-PORTRAIT/1.jpg to 52.jpg)
-        const miniPortraits2025 = Array.from({ length: 52 }, (_, i) => ({
-            src: `images/2025/MINI-PORTRAIT/${i + 1}.jpg`,
-            title: `Mini-Portrait #${i + 1}`,
+     // 2025 General Artworks (images/2025/1.jpg to 30)
+        const artworks2026 = Array.from({ length: 30 }, (_, i) => ({
+            src: `images/2025/${i + 1}.jpg`,
+            title: `Artwork #${i + 1}`,
             year: 2025
         }));
+                // 2025 Mini-Portraits (images/2025/MINI-PORTRAIT/1.jpg to 52.jpg)
+                const miniPortraits2025 = Array.from({ length: 52 }, (_, i) => ({
+                    src: `images/2025/MINI-PORTRAIT/${i + 1}.jpg`,
+                    title: `Mini-Portrait #${i + 1}`,
+                    year: 2025
+                    }));
 
-        // 2025 General Artworks (images/2025/1.jpg to 15.jpg, skipping missing 12.jpg)
-        const artworks2025 = Array.from({ length: 30 }, (_, i) => i + 1)
-            .filter(num => num !== 12)
-            .map(num => ({
-                src: `images/2025/${num}.jpg`,
-                title: `2025 Artwork #${num}`,
-                year: 2025
+     // 2024 General Artworks (images/2025/1.jpg to 30)
+        const artworks2026 = Array.from({ length: 30 }, (_, i) => ({
+            src: `images/2024/${i + 1}.jpg`,
+            title: `Artwork #${i + 1}`,
+            year: 2024
             }));
+        
+                // 2024 Mini-Portraits (images/2024/CRAFTS/1.jpg to 16.jpg)
+                const miniPortraits2025 = Array.from({ length: 16 }, (_, i) => ({
+                    src: `images/2024/CRAFTS/${i + 1}.jpg`,
+                    title: `CRAFTS #${i + 1}`,
+                    year: 2024
+                }));
+
+
 
         // Combine all artworks
         const artworks = [...artworks2026, ...artworks2025, ...miniPortraits2025];
