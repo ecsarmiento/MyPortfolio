@@ -259,6 +259,28 @@
             font-size: 0.9rem;
             font-weight: 600;
         }
+        /* Hide extra skill tags until expanded */
+        .skill-card:not(.expanded) .skill-tags .tag:nth-child(n+7) {
+            display: none;
+        }
+        .toggle-skills-btn {
+            margin-top: 1.2rem;
+            background: transparent;
+            border: 2px solid var(--yellow);
+            color: var(--dark-brown);
+            padding: 0.4rem 1.1rem;
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .toggle-skills-btn:hover {
+            background-color: var(--dark-brown);
+            border-color: var(--dark-brown);
+            color: var(--yellow);
+        }
         /* Timeline Base */
         .timeline {
             max-width: 900px;
