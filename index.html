@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gallery | Ederlyn C. Sarmiento</title>
+    <title>Ederlyn C. Sarmiento | My Portfolio</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -24,13 +24,18 @@
         body {
             font-family: 'Poppins', sans-serif;
             color: var(--dark-brown);
-            background-color: var(--pale-yellow);
+            background-color: var(--white);
             line-height: 1.6;
+        }
+        i {
+            font-family: 'Fira Code', monospace;
+            color: var(--dark-brown);
+            background-color: var(--white);
+            line-height: 1.3;
         }
         h1, h2, h3 {
             font-family: 'Playfair Display', serif;
         }
-
         /* Navigation */
         nav {
             position: fixed;
@@ -65,8 +70,7 @@
             font-weight: 400;
             transition: color 0.3s ease;
         }
-        .nav-links a:hover,
-        .nav-links a.active {
+        .nav-links a:hover {
             color: var(--yellow);
         }
         .menu-toggle {
@@ -81,32 +85,48 @@
             margin: 3px 0;
             transition: 0.3s;
         }
-
-        /* Gallery Hero */
-        .gallery-hero {
+        /* Hero Section */
+        .hero {
             margin-top: 60px;
+            min-height: 100vh;
             background: linear-gradient(135deg, var(--pale-yellow) 0%, var(--yellow) 100%);
-            padding: 4.5rem 5% 3.5rem;
-            text-align: center;
+            display: flex;
+            align-items: center;
+            padding: 4rem 5%;
         }
-        .gallery-hero h1 {
-            font-size: 3rem;
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .hero-text h1 {
+            font-size: 3.5rem;
             color: var(--dark-brown);
-            margin-bottom: 0.8rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
         }
-        .gallery-hero p {
-            font-size: 1.15rem;
+        .hero-text .tagline {
+            font-size: 1.3rem;
             color: var(--light-brown);
-            max-width: 650px;
-            margin: 0 auto 1.8rem;
+            margin-bottom: 2rem;
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 500px;
         }
         .btn {
             display: inline-block;
-            padding: 0.75rem 1.8rem;
+            padding: 0.9rem 2.2rem;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 600;
             transition: all 0.3s ease;
+            margin-right: 1rem;
+            margin-bottom: 1rem;
         }
         .btn-primary {
             background-color: var(--dark-brown);
@@ -116,159 +136,304 @@
             transform: translateY(-3px);
             box-shadow: 0 10px 25px rgba(64, 46, 50, 0.3);
         }
-
-        /* Filter Bar */
-        .filter-bar {
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--dark-brown);
+            border: 2px solid var(--dark-brown);
+        }
+        .btn-secondary:hover {
+            background-color: var(--dark-brown);
+            color: var(--yellow);
+        }
+        .hero-visual {
             display: flex;
             justify-content: center;
+        }
+        .avatar-circle {
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            background-color: var(--dark-brown);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 35px rgba(64, 46, 50, 0.4);
+            overflow: hidden;
+            padding: 12px;
+        }
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            border-radius: 50%;
+        }
+        .avatar-placeholder {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background-color: var(--yellow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: var(--dark-brown);
+            font-weight: 700;
+        }
+        /* Section Base */
+        section {
+            padding: 5rem 5%;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dark-brown);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background-color: var(--yellow);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* About */
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        /* Skills */
+        .skills {
+            background-color: var(--pale-yellow);
+        }
+        .skills-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            align-items: start;
+        }
+        .skill-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(64, 46, 50, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .skill-card:hover {
+            transform: translateY(-8px);
+        }
+        .skill-card h3 {
+            color: var(--dark-brown);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--yellow);
+            padding-bottom: 0.5rem;
+        }
+        .skill-tags {
+            display: flex;
             flex-wrap: wrap;
             gap: 0.7rem;
-            margin: 2.5rem auto 0;
-            padding: 0 5%;
+            margin-top: 1rem;
         }
-        .filter-btn {
-            background-color: var(--white);
+        .tag {
+            background-color: var(--yellow);
             color: var(--dark-brown);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        /* Hide extra skill tags until expanded */
+        .skill-card:not(.expanded) .skill-tags .tag:nth-child(n+7) {
+            display: none;
+        }
+        .toggle-skills-btn {
+            margin-top: 1.2rem;
+            background: transparent;
             border: 2px solid var(--yellow);
-            padding: 0.45rem 1.3rem;
+            color: var(--dark-brown);
+            padding: 0.4rem 1.1rem;
             border-radius: 25px;
             font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
             font-weight: 600;
-            font-size: 0.9rem;
             cursor: pointer;
             transition: all 0.25s ease;
         }
-        .filter-btn:hover,
-        .filter-btn.active {
+        .toggle-skills-btn:hover {
             background-color: var(--dark-brown);
             border-color: var(--dark-brown);
             color: var(--yellow);
         }
-
-        /* Gallery Grid */
-        .gallery-section {
-            padding: 2.5rem 5% 5rem;
-            max-width: 1300px;
-            margin: 0 auto;
-        }
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.8rem;
-        }
-        .gallery-card {
-            background-color: var(--white);
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(64, 46, 50, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            cursor: pointer;
-        }
-        .gallery-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 25px rgba(64, 46, 50, 0.18);
-        }
-        .gallery-card img {
-            width: 100%;
-            height: 280px;
-            object-fit: cover;
-            display: block;
-            border-bottom: 3px solid var(--yellow);
-        }
-        .gallery-info {
-            padding: 0.9rem 1.2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .gallery-info h3 {
-            font-size: 1.05rem;
-            color: var(--dark-brown);
-        }
-        .year-badge {
-            background-color: var(--yellow);
-            color: var(--dark-brown);
-            padding: 0.2rem 0.7rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-        .empty-msg {
-            grid-column: 1 / -1;
-            text-align: center;
-            padding: 3rem 1rem;
-            color: var(--light-brown);
-            font-style: italic;
-        }
-
-        /* Lightbox Modal */
-        .lightbox {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(64, 46, 50, 0.92);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-            padding: 2rem;
-        }
-        .lightbox.active {
-            display: flex;
-        }
-        .lightbox-content {
+        /* Timeline Base */
+        .timeline {
             max-width: 900px;
-            max-height: 85vh;
-            text-align: center;
+            margin: 0 auto;
+            position: relative;
         }
-        .lightbox-content img {
-            max-width: 100%;
-            max-height: 75vh;
-            border-radius: 12px;
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--yellow);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 70px;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 18px;
+            top: 5px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: var(--dark-brown);
             border: 4px solid var(--yellow);
         }
-        .lightbox-caption {
-            color: var(--pale-yellow);
-            margin-top: 1rem;
-            font-size: 1rem;
+        .timeline-content {
+            background-color: var(--pale-yellow);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(64, 46, 50, 0.1);
         }
-        .lightbox-close {
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            color: var(--yellow);
-            font-size: 2.5rem;
-            cursor: pointer;
-            line-height: 1;
-        }
-        .lightbox-prev,
-        .lightbox-next {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(64, 46, 50, 0.75);
-            color: var(--yellow);
-            border: 2px solid var(--yellow);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            font-size: 2rem;
-            line-height: 1;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s, transform 0.2s;
-            user-select: none;
-        }
-        .lightbox-prev:hover,
-        .lightbox-next:hover {
-            background: var(--yellow);
+        .timeline-content h3 {
             color: var(--dark-brown);
-            transform: translateY(-50%) scale(1.1);
+            margin-bottom: 0.3rem;
         }
-        .lightbox-prev { left: 20px; }
-        .lightbox-next { right: 20px; }
-
+        .timeline-period {
+            font-weight: 600;
+            color: var(--light-brown);
+            margin-bottom: 0.8rem;
+        }
+        /* Achievements */
+        .achievements {
+            background-color: var(--pale-yellow);
+        }
+        .achievements-list {
+            max-width: 800px;
+            margin: 0 auto;
+            list-style: none;
+        }
+        .achievements-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid #f0d999;
+            position: relative;
+            padding-left: 2rem;
+        }
+        .achievements-list li::before {
+            content: '★';
+            position: absolute;
+            left: 0;
+            color: var(--dark-brown);
+            font-size: 1.3rem;
+        }
+        /* Portfolio — 3 columns, each card has 3 inner divs */
+        .portfolio-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .portfolio-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(64, 46, 50, 0.1);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+        }
+        .portfolio-card a {
+            display: flex;
+            flex-direction: column;
+            color: var(--dark-brown);
+            text-decoration: none;
+            height: 100%;
+        }
+        /* --- The 3 inner divs --- */
+        .card-icon {
+            background-color: var(--pale-yellow);
+            padding: 1.8rem 1rem;
+            font-size: 3rem;
+            line-height: 1;
+        }
+        .card-title {
+            padding: 1rem 1rem 0.4rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--dark-brown);
+        }
+        .card-desc {
+            padding: 0 1rem 1.3rem;
+            font-size: 0.9rem;
+            color: var(--light-brown);
+            font-weight: 400;
+        }
+        .portfolio-card a:hover .card-title {
+            color: var(--light-brown);
+        }
+        /* Contact */
+        .contact-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .contact-item {
+            margin: 1rem 0;
+            font-size: 1.1rem;
+        }
+        .contact-item a {
+            color: var(--dark-brown);
+            text-decoration: none;
+            border-bottom: 2px solid var(--yellow);
+            transition: color 0.3s;
+        }
+        .contact-item a:hover {
+            color: var(--light-brown);
+        }
+        .social-links {
+            margin-top: 2rem;
+        }
+        .social-links a {
+            display: inline-block;
+            background-color: var(--dark-brown);
+            color: var(--yellow);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            margin: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .social-links a:hover {
+            background-color: var(--yellow);
+            color: var(--dark-brown);
+        }
         /* Footer */
         footer {
             background-color: var(--dark-brown);
@@ -280,13 +445,12 @@
             color: var(--pale-yellow);
             text-decoration: underline;
         }
-
         /* Responsive */
         @media (max-width: 900px) {
-            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
         }
         @media (max-width: 560px) {
-            .gallery-grid { grid-template-columns: 1fr; }
+            .portfolio-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 768px) {
             .nav-links {
@@ -305,26 +469,52 @@
             .menu-toggle {
                 display: flex;
             }
-            .gallery-hero h1 {
-                font-size: 2.3rem;
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            .hero-text p {
+                max-width: 100%;
+            }
+            .avatar-circle {
+                width: 280px;
+                height: 280px;
+            }
+            .avatar-placeholder {
+                width: 260px;
+                height: 260px;
+                font-size: 3.5rem;
+            }
+            .timeline::before {
+                left: 15px;
+            }
+            .timeline-item {
+                padding-left: 45px;
+            }
+            .timeline-dot {
+                left: 5px;
             }
         }
     </style>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2517352074263644" crossorigin="anonymous"></script>
 </head>
 <body>
     <!-- Navigation -->
     <nav>
         <div class="nav-container">
-            <a href="index.html" class="logo">ECS</a>
+            <a href="#" class="logo">ECS</a>
             <ul class="nav-links" id="navLinks">
-                <li><a href="index.html#about">About</a></li>
-                <li><a href="index.html#skills">Skills</a></li>
-                <li><a href="index.html#experience">Experience</a></li>
-                <li><a href="index.html#education">Education</a></li>
-                <li><a href="index.html#achievements">Achievements</a></li>
-                <li><a href="index.html#portfolio">Portfolio</a></li>
-                <li><a href="gallery.html" class="active">Gallery</a></li>
-                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
             <div class="menu-toggle" id="menuToggle">
                 <span class="bar"></span>
@@ -334,31 +524,433 @@
         </div>
     </nav>
 
-    <!-- Hero Header -->
-    <header class="gallery-hero">
-        <h1>Art &amp; Creative Gallery</h1>
-        <p>A collection of my watercolor pieces, portraits, digital illustrations, and creative designs.</p>
-        <a href="index.html" class="btn btn-primary">← Back to Home</a>
-    </header>
-
-    <!-- Year Filters -->
-    <div class="filter-bar" id="filterBar"></div>
-
-    <!-- Gallery Grid -->
-    <main class="gallery-section">
-        <div class="gallery-grid" id="galleryGrid"></div>
-    </main>
-
-    <!-- Lightbox Modal -->
-    <div class="lightbox" id="lightbox" aria-hidden="true">
-        <span class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</span>
-        <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous image">&#8249;</button>
-        <div class="lightbox-content">
-            <img id="lightboxImg" src="" alt="Full view">
-            <div class="lightbox-caption" id="lightboxCaption"></div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-text fade-in">
+                <h1>Ederlyn Claud Sarmiento</h1>
+                <p class="tagline">ICT Teacher | Creative Educator | Tech Enthusiast | Artist</p>
+                <p class="tagline"><small><em>"Where technology becomes art, and art inspires learning!"</em></small></p>
+                <p>A passionate educator blending technology, art, and innovation to inspire learners. From Information Systems to classrooms in the Philippines and Thailand — making learning fun, accessible, and meaningful.</p>
+                <a href="#contact" class="btn btn-primary">Let's Connect</a>
+                <a href="#experience" class="btn btn-secondary">View My Work</a>
+            </div>
+            <div class="hero-visual fade-in">
+                <div class="avatar-circle">
+                    <img src="images/Eds.jpg" alt="Ederlyn Claud Sarmiento" class="profile-pic">
+                </div>
+            </div>
         </div>
-        <button class="lightbox-next" id="lightboxNext" aria-label="Next image">&#8250;</button>
-    </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title fade-in">About Me</h2>
+        <div class="about-content fade-in">
+            <p>I hold a Bachelor's degree in Information Systems and have nearly three years of experience inspiring students at Clarendon College, followed by teaching college students at STI Global City. After earning my teaching license in the Philippines, I expanded my practice to Thailand — first teaching mathematics to young learners at โรงเรียนจินดาพร for almost two years, then spending three months teaching Computer Science to high school students at Ramkhamhaeng Advent International School (RAIS). Currently, I am teaching Computer Science at St. Mark's Australian International School.</p>
+            <br>
+            <p>I'm continuously learning and improving my technical skills, with the dream of becoming an animator — or even building my own animation studio inspired by iconic manga and anime like <em>One Piece</em>, <em>Naruto / Boruto</em>, <em>Hunter × Hunter</em>, <em>One-Punch Man</em>, and <em>Dragon Ball</em>.</p>
+            <p style="font-style: italic; color: var(--light-brown); margin-top: 1.5rem;">
+                With brush in hand and colors bright,<br>
+                The quiet worries fade from sight.<br>
+                Through paper, craft, and vibrant hues,<br>
+                My spirit wakes, and life renews—<br>
+                Where every line sets me free,<br>
+                And art becomes the voice in me.
+            </p>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <h2 class="section-title fade-in">Skills &amp; Expertise</h2>
+        <div class="skills-grid">
+            <div class="skill-card fade-in">
+                <h3>💻 Programming &amp; ICT</h3>
+                <p>Building digital foundations from code to circuits.</p>
+                <div class="skill-tags">
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">C++</span>
+                    <span class="tag">PHP</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">Arduino</span>
+                    <span class="tag">Java</span>
+                    <span class="tag">MySQL</span>
+                    <span class="tag">Database Design</span>
+                    <span class="tag">Responsive Web Design</span>
+                    <span class="tag">Front-End Development</span>
+                    <span class="tag">Back-End Basics</span>
+                    <span class="tag">Object-Oriented Programming</span>
+                    <span class="tag">Data Structures</span>
+                    <span class="tag">Algorithms &amp; Logic</span>
+                    <span class="tag">Debugging &amp; Testing</span>
+                    <span class="tag">Version Control (Git)</span>
+                    <span class="tag">Breadboard Prototyping</span>
+                    <span class="tag">Binary</span>
+                    <span class="tag">LAN Design</span>
+                    <span class="tag">Basic Hardware Troubleshooting</span>
+                    <span class="tag">Cybersecurity Fundamentals</span>
+                </div>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>🎨 Digital Creativity</h3>
+                <p>Design that communicates and captivates.</p>
+                <div class="skill-tags">
+                    <span class="tag">Photoshop</span>
+                    <span class="tag">Illustrator</span>
+                    <span class="tag">Premiere Pro</span>
+                    <span class="tag">InDesign</span>
+                    <span class="tag">Lightroom</span>
+                    <span class="tag">Photo Retouching</span>
+                    <span class="tag">Color Grading</span>
+                    <span class="tag">Video Editing</span>
+                    <span class="tag">Motion Graphics</span>
+                    <span class="tag">2D Animation Basics</span>
+                    <span class="tag">Graphic Design</span>
+                    <span class="tag">Poster &amp; Flyer Design</span>
+                    <span class="tag">Infographic Design</span>
+                    <span class="tag">Presentation Design</span>
+                    <span class="tag">Social Media Content Design</span>
+                    <span class="tag">Branding &amp; Visual Identity</span>
+                    <span class="tag">Layout &amp; Composition</span>
+                    <span class="tag">Digital Collage</span>
+                    <span class="tag">Thumbnail Design</span>
+                    <span class="tag">AI-Assisted Image Creation</span>
+                    <span class="tag">Vector Graphics</span>
+                    <span class="tag">Print &amp; Digital Media Prep</span>
+                </div>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>📚 Teaching &amp; Curriculum</h3>
+                <p>Planning, assessing, and inspiring growth.</p>
+                <div class="skill-tags">
+                    <span class="tag">Lesson Planning</span>
+                    <span class="tag">Curriculum Design</span>
+                    <span class="tag">Classroom Management</span>
+                    <span class="tag">Assessment</span>
+                    <span class="tag">Differentiated Instruction</span>
+                    <span class="tag">Project-Based Learning</span>
+                    <span class="tag">Gamified Learning</span>
+                    <span class="tag">EdTech Integration</span>
+                    <span class="tag">Blended Learning</span>
+                    <span class="tag">Rubric Development</span>
+                    <span class="tag">Formative &amp; Summative Evaluation</span>
+                    <span class="tag">Student Mentoring</span>
+                    <span class="tag">Capstone Panel Evaluation</span>
+                    <span class="tag">Interactive Workshops</span>
+                    <span class="tag">Computer Lab Management</span>
+                    <span class="tag">Digital Literacy Instruction</span>
+                    <span class="tag">STEM &amp; Robotics Teaching</span>
+                    <span class="tag">TEFL / TESOL</span>
+                    <span class="tag">ESL Tutoring</span>
+                    <span class="tag">Parent-Teacher Communication</span>
+                    <span class="tag">Academic Advising</span>
+                </div>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>🤝 Soft Skills</h3>
+                <p>Connecting with learners and colleagues.</p>
+                <div class="skill-tags">
+                    <span class="tag">Communication</span>
+                    <span class="tag">Adaptability</span>
+                    <span class="tag">Empathy</span>
+                    <span class="tag">Creativity</span>
+                    <span class="tag">Collaboration</span>
+                    <span class="tag">Active Listening</span>
+                    <span class="tag">Patience</span>
+                    <span class="tag">Problem-Solving</span>
+                    <span class="tag">Critical Thinking</span>
+                    <span class="tag">Organization</span>
+                    <span class="tag">Leadership</span>
+                    <span class="tag">Cross-Cultural Communication</span>
+                    <span class="tag">Growth Mindset</span>
+                    <span class="tag">Emotional Intelligence</span>
+                    <span class="tag">Flexibility</span>
+                    <span class="tag">Reliability</span>
+                    <span class="tag">Attention to Detail</span>
+                    <span class="tag">Positive Attitude</span>
+                    <span class="tag">Continuous Learning</span>
+                    <span class="tag">Decision-Making</span>
+                    <span class="tag">English &amp; Tagalog</span>
+                    <span class="tag">Basic Thai</span>
+                </div>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>🖌️ Traditional Art &amp; Illustration</h3>
+                <p>Bringing stories and portraits to life on paper.</p>
+                <div class="skill-tags">
+                    <span class="tag">Watercolor</span>
+                    <span class="tag">Graphite &amp; Charcoal</span>
+                    <span class="tag">Ballpoint Pen</span>
+                    <span class="tag">Oil Pastels</span>
+                    <span class="tag">Portrait Drawing</span>
+                    <span class="tag">Acrylic Markers</span>
+                    <span class="tag">Anime &amp; Manga Style</span>
+                    <span class="tag">Chibi Illustration</span>
+                    <span class="tag">Character Design</span>
+                    <span class="tag">Sketching &amp; Line Art</span>
+                    <span class="tag">Cross-Hatching</span>
+                    <span class="tag">Shading &amp; Values</span>
+                    <span class="tag">Color Theory</span>
+                    <span class="tag">Color Blending</span>
+                    <span class="tag">Mixed Media</span>
+                    <span class="tag">Canvas Painting</span>
+                    <span class="tag">Brush Lettering</span>
+                    <span class="tag">Custom Greeting Cards</span>
+                    <span class="tag">Editorial Cartooning</span>
+                    <span class="tag">Storyboarding</span>
+                    <span class="tag">Mini-Portraits</span>
+                    <span class="tag">Crochet &amp; Handicrafts</span>
+                    <span class="tag">Visual Storytelling</span>
+                    <span class="tag">Photojournalism</span>
+                    <span class="tag">Hand-drawn typography and doodle art</span>
+                </div>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>🛠️ Tools &amp; EdTech</h3>
+                <p>Everyday platforms for coding, classrooms, and the web.</p>
+                <div class="skill-tags">
+                    <span class="tag">VS Code</span>
+                    <span class="tag">GitHub</span>
+                    <span class="tag">Cloudflare</span>
+                    <span class="tag">SQLite</span>
+                    <span class="tag">Canva</span>
+                    <span class="tag">Google Classroom</span>
+                    <span class="tag">XAMPP</span>
+                    <span class="tag">DB Browser for SQLite</span>
+                    <span class="tag">Wokwi</span>
+                    <span class="tag">OneCompiler</span>
+                    <span class="tag">Arduino IDE</span>
+                    <span class="tag">Google Docs &amp; Sheets</span>
+                    <span class="tag">Google Forms</span>
+                    <span class="tag">Google Slides</span>
+                    <span class="tag">Google Keep</span>
+                    <span class="tag">Google Drive</span>
+                    <span class="tag">Google Sites</span>
+                    <span class="tag">Microsoft Office</span>
+                    <span class="tag">Zoom</span>
+                    <span class="tag">Kahoot!</span>
+                    <span class="tag">Quizizz</span>
+                    <span class="tag">CapCut</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2 class="section-title fade-in">Work Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>High School Computer Science Teacher</h3>
+                    <p class="timeline-period"><a href="https://rais.ac.th" target="_blank" style="color:inherit; border-bottom: 1px solid var(--yellow);">Ramkhamhaeng Advent International School (RAIS)</a>, Bangkok, Thailand | SY 2026 – Present</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>Teach high school students website development using HTML, CSS, PHP, and MySQL</li>
+                        <li>Develop and implement engaging ICT curriculum aligned with American standards</li>
+                        <li>Guide students in web development and programming concepts</li>
+                        <li>Instruct graduating students in C++ programming and its application through Arduino projects</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Primary Mathematics Teacher</h3>
+                    <p class="timeline-period">โรงเรียนจินดาพร (Jindaporn School), Thailand | SY 2024 – 2026</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>Designed and delivered engaging mathematics lessons, making concepts fun and accessible</li>
+                        <li>Assessed student progress and provided targeted support to diverse learners</li>
+                        <li>Collaborated with colleagues to enhance the learning environment</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Tertiary ICT Instructor</h3>
+                    <p class="timeline-period">STI College Global City | SY 2023 – 2024</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>Developed and implemented ICT curriculum including programming and web development</li>
+                        <li>Conducted assessments, grading, and provided constructive feedback</li>
+                        <li>Promoted coding and technology literacy across disciplines</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>JHS &amp; SHS ICT Teacher</h3>
+                    <p class="timeline-period">Clarendon College | SY 2020 – 2023</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>Taught HTML, CSS, JavaScript, Java, C++, and Arduino programming</li>
+                        <li>Managed computer laboratories and performed basic troubleshooting and maintenance</li>
+                        <li>Journalism Adviser — Cartoonist &amp; Photojournalist, SY 2022–2023</li>
+                        <li>Served as Cooperating Teacher, mentoring pre-service educators</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="skills">
+        <h2 class="section-title fade-in">Education</h2>
+        <div class="timeline">
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Bachelor of Science in Information Systems</h3>
+                    <p class="timeline-period">Clarendon College Inc. | Graduated 2020</p>
+                    <p><strong>Awards:</strong> Best in Practicum, Leadership Award</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Professional Education (18 Units)</h3>
+                    <p class="timeline-period">Clarendon College Inc. | 2020 – 2021</p>
+                    <p>Completed licensure-aligned teacher training.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="achievements">
+        <h2 class="section-title fade-in">Achievements &amp; Highlights</h2>
+        <ul class="achievements-list">
+            <li class="fade-in">Best in Practicum &amp; Leadership Awardee — Clarendon College</li>
+            <li class="fade-in">Cooperating Teacher — Senior High School Practice Teaching, SY 2021–2023</li>
+            <li class="fade-in">Journalism Adviser — Cartoonist &amp; Photojournalist, SY 2022–2023</li>
+            <li class="fade-in">Resource Person — Livelihood Program (Crochet &amp; Handicrafts)</li>
+            <li class="fade-in">Member — Guhit Pinas Arts Program, Oriental Mindoro</li>
+            <li class="fade-in">Completed training in Python Programming Essentials, Cybersecurity, LAN Design &amp; Switching, and numerous professional education seminars</li>
+            <li class="fade-in">Artist — Guhit Pinas &amp; Roxas Arts Club; Former Secretary, MBYF</li>
+        </ul>
+    </section>
+
+    <!-- Website Portfolio -->
+    <section id="portfolio">
+        <h2 class="section-title fade-in">Website Portfolio</h2>
+        <div class="portfolio-grid fade-in">
+            <div class="portfolio-card">
+                <a href="https://draw.edscodehub.com/">
+                    <div class="card-icon">🎨</div>
+                    <div class="card-title">Arts Studio Drawing Simulation</div>
+                    <div class="card-desc">Interactive drawing and coloring practice tool</div>
+                </a>
+            </div>
+            <div class="portfolio-card">
+                <a href="http://beebot.edscodehub.com/">
+                    <div class="card-icon">🐝</div>
+                    <div class="card-title">BeeBot</div>
+                    <div class="card-desc">Interactive bot tool for teachers and students</div>
+                </a>
+            </div>
+            <div class="portfolio-card">
+                <a href="https://clarendon-college.my.canva.site/cashstudy">
+                    <div class="card-icon">💵</div>
+                    <div class="card-title">CashStudy</div>
+                    <div class="card-desc">Explore money and flags from five continents and play friendly games</div>
+                </a>
+            </div>
+            <div class="portfolio-card">
+                <a href="https://eds.com/pawpal-the-ultimate-dog-hub">
+                    <div class="card-icon">🐶</div>
+                    <div class="card-title">Dog Hub</div>
+                    <div class="card-desc">Your all-in-one playground. Play Flappy Pup, check safe foods, match with your dream breed, &amp; share your furry bff with the pack.</div>
+                </a>
+            </div>
+            <div class="portfolio-card">
+                <a href="https://clarendon-college.my.canva.site/dahc01akxxo">
+                    <div class="card-icon">🗣️</div>
+                    <div class="card-title">Early Literacy &amp; Sounds</div>
+                    <div class="card-desc">Ideal for kindergarten or pre-K curriculum folders.</div>
+                </a>
+            </div>
+            <div class="portfolio-card">
+                <a href="https://facts.edscodehub.com">
+                    <div class="card-icon">🤯</div>
+                    <div class="card-title">FACTS by ederlyncs</div>
+                    <div class="card-desc">A funny, interactive fun facts playground for teens! Play No Cap or Cap?, vote on bizarre Would You Rather dilemmas, create meme cards, &amp; hunt for hidden secret menus.</div>
+                </a>
+            </div>
+            <div class="portfolio-card">
+                <a href="https://eden.edscodehub.com/garden-of-eden">
+                    <div class="card-icon">🎮</div>
+                    <div class="card-title">Garden of Eden</div>
+                    <div class="card-desc">An interactive botanical playground where you can explore exotic plants, brew healing teas, grow a virtual flower, &amp; test your knowledge with trivia and memory games.</div>
+                </a>
+            </div>
+            <div class="portfolio-card">
+                <a href="https://ecsarmiento.github.io/david-lesson/" target="_blank">
+                    <div class="card-icon">✝️</div>
+                    <div class="card-title">Lesson: David in the Bible</div>
+                    <div class="card-desc">Bible study lesson on the life of David</div>
+                </a>
+            </div>
+            <div class="portfolio-card">
+                <a href="https://ecsarmiento.github.io/EdsArduino/" target="_blank">
+                    <div class="card-icon">🤖</div>
+                    <div class="card-title">My Arduino Kit Lab simulator</div>
+                    <div class="card-desc">Study Arduino Kit Lab simulator</div>
+                </a>
+            </div>
+            <div class="portfolio-card">
+                <a href="https://seedsofkindness.my.canva.site/binary-practice-simulator" target="_blank">
+                    <div class="card-icon">0️⃣1️⃣🔢</div>
+                    <div class="card-title">Oh Binary simulator</div>
+                    <div class="card-desc">Study Binary!</div>
+                </a>
+            </div>
+            <div class="portfolio-card">
+                <a href="https://www.canva.com/design/DAHc1Zs2nao/4BINfTyvP8c2sg6szX5GUg/view?utm_content=DAHc1Zs2nao&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hef83610592">
+                    <div class="card-icon">🇹🇭</div>
+                    <div class="card-title">Thai App: Learn Thai easily!</div>
+                    <div class="card-desc">Test it out with a quick demo account (User: admin | Pass: admin)</div>
+                </a>
+            </div>
+            <div class="portfolio-card">
+                <a href="https://ecsarmiento.github.io/oxford-quiz/" target="_blank">
+                    <div class="card-icon">📚</div>
+                    <div class="card-title">Unli Oxford Quiz</div>
+                    <div class="card-desc">Test your knowledge with a fun interactive quiz</div>
+                </a>
+            </div>
+            <div class="portfolio-card">
+                <a href="https://ecsarmiento.github.io/SampleGames/">
+                    <div class="card-icon">🔢</div>
+                    <div class="card-title">Your Number!</div>
+                    <div class="card-desc">A collection of browser-based mini number games</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title fade-in">Get In Touch</h2>
+        <div class="contact-content fade-in">
+            <p class="contact-item">Philippines</p>
+            <p class="contact-item">Thailand</p>
+            <div class="social-links">
+                <a href="https://youtube.com/@ederlyncs?si=XCeOnUOYXnw6F_44" target="_blank">▶ YouTube</a>
+                <a href="https://web.facebook.com/TeacherEd" target="_blank">🌐 Facebook</a>
+                <a href="https://www.instagram.com/portraitartist_080808" target="_blank">📷 Instagram</a>
+            </div>
+        </div>
+        <div class="portfolio-card" style="max-width: 360px; margin: 2.5rem auto 0;">
+            <a href="gallery.html">
+                <div class="card-icon">🖼️</div>
+                <div class="card-title">Gallery</div>
+                <div class="card-desc">A showcase of my artwork, paintings, and creative designs</div>
+            </a>
+        </div>
+    </section>
 
     <!-- Footer -->
     <footer>
@@ -375,135 +967,41 @@
         menuToggle.addEventListener('click', () => {
             navLinks.classList.toggle('active');
         });
+        // Close menu when clicking a link
         navLinks.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
                 navLinks.classList.remove('active');
             });
         });
-
-        // 2026 Artworks (images/2026/1.jpg to 32.jpg)
-        const artworks2026 = Array.from({ length: 32 }, (_, i) => ({
-            src: `images/2026/${i + 1}.jpg`,
-            title: `Artwork #${i + 1}`,
-            year: 2026
-        }));
-
-        // 2025 General Artworks (images/2025/1.jpg to 30.jpg, skipping missing 12.jpg)
-        const artworks2025 = Array.from({ length: 30 }, (_, i) => i + 1)
-            .filter(num => num !== 12)
-            .map(num => ({
-                src: `images/2025/${num}.jpg`,
-                title: `2025 Artwork #${num}`,
-                year: 2025
-            }));
-
-        // 2025 Mini-Portraits (images/2025/MINI-PORTRAIT/1.jpg to 52.jpg)
-        const miniPortraits2025 = Array.from({ length: 52 }, (_, i) => ({
-            src: `images/2025/MINI-PORTRAIT/${i + 1}.jpg`,
-            title: `Mini-Portrait #${i + 1}`,
-            year: 2025
-        }));
-
-        // Combine all artworks
-        const artworks = [...artworks2026, ...artworks2025, ...miniPortraits2025];
-
-        const years = ['All', 2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015];
-        const filterBar = document.getElementById('filterBar');
-        const galleryGrid = document.getElementById('galleryGrid');
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightboxImg');
-        const lightboxCaption = document.getElementById('lightboxCaption');
-        const lightboxClose = document.getElementById('lightboxClose');
-        const lightboxPrev = document.getElementById('lightboxPrev');
-        const lightboxNext = document.getElementById('lightboxNext');
-
-        let currentList = artworks;
-        let currentIndex = 0;
-
-        // Build year filter buttons
-        years.forEach(yr => {
-            const btn = document.createElement('button');
-            btn.className = 'filter-btn' + (yr === 'All' ? ' active' : '');
-            btn.textContent = yr;
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                renderGallery(yr === 'All' ? artworks : artworks.filter(a => a.year === yr));
+        // Fade-in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
             });
-            filterBar.appendChild(btn);
-        });
+        }, { threshold: 0.1 });
+        fadeElements.forEach(el => observer.observe(el));
 
-        function renderGallery(list) {
-            currentList = list;
-            galleryGrid.innerHTML = '';
-            if (list.length === 0) {
-                galleryGrid.innerHTML = '<p class="empty-msg">No artworks uploaded for this year yet. Check back soon!</p>';
-                return;
+        // Collapsible skill cards (show 6 tags by default)
+        const MAX_VISIBLE_TAGS = 6;
+        document.querySelectorAll('.skill-card').forEach(card => {
+            const tags = card.querySelectorAll('.skill-tags .tag');
+            if (tags.length > MAX_VISIBLE_TAGS) {
+                const hiddenCount = tags.length - MAX_VISIBLE_TAGS;
+                const btn = document.createElement('button');
+                btn.className = 'toggle-skills-btn';
+                btn.textContent = `Show more (+${hiddenCount}) ↓`;
+                btn.addEventListener('click', () => {
+                    const isExpanded = card.classList.toggle('expanded');
+                    btn.textContent = isExpanded
+                        ? 'Show less ↑'
+                        : `Show more (+${hiddenCount}) ↓`;
+                });
+                card.appendChild(btn);
             }
-            list.forEach((item, index) => {
-                const card = document.createElement('div');
-                card.className = 'gallery-card';
-                card.innerHTML = `
-                    <img src="${item.src}" alt="${item.title}" loading="lazy" onerror="this.closest('.gallery-card').style.display='none'">
-                    <div class="gallery-info">
-                        <h3>${item.title}</h3>
-                        <span class="year-badge">${item.year}</span>
-                    </div>
-                `;
-                card.addEventListener('click', () => openLightbox(index));
-                galleryGrid.appendChild(card);
-            });
-        }
-
-        function openLightbox(index) {
-            currentIndex = index;
-            const item = currentList[currentIndex];
-            lightboxImg.src = item.src;
-            lightboxCaption.textContent = `${item.title} (${item.year}) — ${currentIndex + 1} / ${currentList.length}`;
-            lightbox.classList.add('active');
-            lightbox.setAttribute('aria-hidden', 'false');
-        }
-
-        function closeLightbox() {
-            lightbox.classList.remove('active');
-            lightbox.setAttribute('aria-hidden', 'true');
-        }
-
-        function showPrev() {
-            if (!currentList.length) return;
-            currentIndex = (currentIndex - 1 + currentList.length) % currentList.length;
-            openLightbox(currentIndex);
-        }
-
-        function showNext() {
-            if (!currentList.length) return;
-            currentIndex = (currentIndex + 1) % currentList.length;
-            openLightbox(currentIndex);
-        }
-
-        lightboxClose.addEventListener('click', closeLightbox);
-        lightboxPrev.addEventListener('click', (e) => {
-            e.stopPropagation();
-            showPrev();
         });
-        lightboxNext.addEventListener('click', (e) => {
-            e.stopPropagation();
-            showNext();
-        });
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) closeLightbox();
-        });
-
-        // Keyboard navigation
-        document.addEventListener('keydown', (e) => {
-            if (!lightbox.classList.contains('active')) return;
-            if (e.key === 'ArrowRight') showNext();
-            if (e.key === 'ArrowLeft') showPrev();
-            if (e.key === 'Escape') closeLightbox();
-        });
-
-        // Initial render
-        renderGallery(artworks);
     </script>
 </body>
 </html>
