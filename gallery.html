@@ -504,6 +504,7 @@
 
         // Initial render
         renderGallery(artworks);
+            <img src="${item.src}" alt="${item.title}" loading="lazy" onerror="this.closest('.gallery-card').style.display='none'">
     </script>
 </body>
 </html>
