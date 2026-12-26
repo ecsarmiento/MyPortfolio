@@ -409,7 +409,7 @@
             year: 2024
         }));
 
-        // 2025 CRAFTS (images/2024/CRAFTS/1.jpg to 16.jpg)
+        // 2024 CRAFTS (images/2024/CRAFTS/1.jpg to 16.jpg)
         const CRAFTS2024 = Array.from({ length: 16 }, (_, i) => ({
             src: `images/2024/CRAFTS/${i + 1}.jpg`,
             title: `CRAFTS #${i + 1}`,
@@ -431,6 +431,8 @@
             ...artworks2026,
             ...artworks2025,
             ...miniPortraits2025,
+            ...artworks2024,
+            ...CRAFTS2024,
             ...olderArtworks
         ];
 
