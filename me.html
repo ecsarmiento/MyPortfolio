@@ -3,11 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gallery | Ederlyn Claud Sarmiento</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>Me &amp; Moments | Ederlyn Claud Sarmiento</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
+        :root {
+            --yellow: #F9D342;
+            --white: #FFFFFF;
+            --dark-brown: #402E32;
+            --light-brown: #6B4F4F;
+            --pale-yellow: #FFF8E1;
+        }
         * {
             margin: 0;
             padding: 0;
@@ -15,37 +22,37 @@
         }
         body {
             font-family: 'Poppins', sans-serif;
-            background-color: #fffdf5;
-            color: #3b2824;
+            background-color: var(--white);
+            color: var(--dark-brown);
             line-height: 1.6;
         }
 
         /* Header / Navigation */
         header {
-            background-color: #3b2824;
-            padding: 15px 5%;
+            background-color: rgba(64, 46, 50, 0.95);
+            padding: 1rem 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             position: sticky;
             top: 0;
             z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
 
         .logo {
-            color: #fbd42d;
+            color: var(--yellow);
             font-weight: 700;
-            font-size: 1.5rem;
+            font-size: 1.8rem;
             text-decoration: none;
-            letter-spacing: 1px;
         }
 
         .back-btn {
-            color: #3b2824;
-            background-color: #fbd42d;
+            color: var(--dark-brown);
+            background-color: var(--yellow);
             text-decoration: none;
-            padding: 8px 18px;
-            border-radius: 25px;
+            padding: 0.6rem 1.4rem;
+            border-radius: 50px;
             font-weight: 600;
             font-size: 0.9rem;
             transition: transform 0.2s, opacity 0.2s;
@@ -53,71 +60,72 @@
 
         .back-btn:hover {
             transform: translateY(-2px);
-            opacity: 0.9;
+            opacity: 0.92;
         }
 
         /* Hero Banner */
         .gallery-hero {
-            background: linear-gradient(135deg, #ffe042 0%, #fbd42d 100%);
-            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--pale-yellow) 0%, var(--yellow) 100%);
+            padding: 3.5rem 5%;
             text-align: center;
         }
 
         .gallery-hero h1 {
             font-family: 'Playfair Display', serif;
-            font-size: 2.3rem;
-            color: #3b2824;
-            margin-bottom: 6px;
+            font-size: 2.8rem;
+            color: var(--dark-brown);
+            margin-bottom: 0.5rem;
         }
 
         .gallery-hero p {
-            font-size: 0.98rem;
-            color: #4f3732;
+            font-size: 1.05rem;
+            color: var(--light-brown);
         }
 
         /* Photo Grid */
         .container {
-            max-width: 1100px;
-            margin: 35px auto;
-            padding: 0 20px;
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 5%;
         }
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.5rem;
         }
 
         .photo-card {
-            background: #ffffff;
+            background: var(--white);
             border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 6px 18px rgba(59, 40, 36, 0.08);
-            border: 3px solid transparent;
+            box-shadow: 0 6px 18px rgba(64, 46, 50, 0.1);
+            border: 3px solid #f4ecd2;
             transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
             cursor: pointer;
         }
 
         .photo-card:hover {
             transform: translateY(-5px);
-            border-color: #fbd42d;
-            box-shadow: 0 10px 24px rgba(59, 40, 36, 0.14);
+            border-color: var(--yellow);
+            box-shadow: 0 10px 24px rgba(64, 46, 50, 0.16);
         }
 
         .photo-card img {
             width: 100%;
             height: 290px;
             object-fit: cover;
+            object-position: center top;
             display: block;
         }
 
         .photo-caption {
             padding: 12px 15px;
             text-align: center;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             font-weight: 600;
-            color: #3b2824;
-            background-color: #ffffff;
+            color: var(--dark-brown);
+            background-color: var(--pale-yellow);
         }
 
         /* Lightbox Popup */
@@ -140,15 +148,16 @@
         .lightbox img {
             max-width: 92%;
             max-height: 80vh;
-            border-radius: 10px;
-            border: 4px solid #fbd42d;
+            border-radius: 12px;
+            border: 4px solid var(--yellow);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
 
         .lightbox-caption {
-            color: #fbd42d;
-            margin-top: 12px;
-            font-size: 1rem;
+            color: var(--yellow);
+            margin-top: 14px;
+            font-size: 1.05rem;
+            font-weight: 600;
             text-align: center;
         }
 
@@ -156,7 +165,7 @@
             position: absolute;
             top: 20px;
             right: 25px;
-            color: #fbd42d;
+            color: var(--yellow);
             font-size: 2.2rem;
             font-weight: bold;
             cursor: pointer;
@@ -166,11 +175,18 @@
         /* Footer */
         footer {
             text-align: center;
-            padding: 25px;
-            background-color: #3b2824;
-            color: #fbd42d;
-            font-size: 0.85rem;
-            margin-top: 50px;
+            padding: 2rem;
+            background-color: var(--dark-brown);
+            color: var(--yellow);
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
+
+        footer a {
+            color: var(--pale-yellow);
+            text-decoration: underline;
+            display: inline-block;
+            margin: 0.3rem 0;
         }
     </style>
 </head>
@@ -183,17 +199,97 @@
 
     <section class="gallery-hero">
         <h1>Me &amp; Moments</h1>
-        <p>A collection of my snapshots, memories, and favorite shots.</p>
+        <p>Through the years — a collection of snapshots, milestones, and favorite memories.</p>
     </section>
 
     <main class="container">
         <div class="gallery-grid">
 
             <!-- Main Profile Photo -->
-            <div class="photo-card" onclick="openLightbox('images/Eds.jpg', 'Ederlyn Claud Sarmiento')">
+            <div class="photo-card" onclick="openLightbox('images/Eds.jpg', 'Hello, I\'m Edz!')">
                 <img src="images/Eds.jpg" alt="Ederlyn Claud Sarmiento">
                 <div class="photo-caption">Hello, I'm Edz!</div>
             </div>
+
+            <!-- Timeline Photos from images/Me/ -->
+            <div class="photo-card" onclick="openLightbox('images/Me/30yrsold.jpg', '30 Years Old')">
+                <img src="images/Me/30yrsold.jpg" alt="30 years old">
+                <div class="photo-caption">30 Years Old</div>
+            </div>
+
+            <div class="photo-card" onclick="openLightbox('images/Me/29yrsold.jpg', '29 Years Old')">
+                <img src="images/Me/29yrsold.jpg" alt="29 years old">
+                <div class="photo-caption">29 Years Old</div>
+            </div>
+
+            <div class="photo-card" onclick="openLightbox('images/Me/28yrsold.jpg', '28 Years Old')">
+                <img src="images/Me/28yrsold.jpg" alt="28 years old">
+                <div class="photo-caption">28 Years Old</div>
+            </div>
+
+            <div class="photo-card" onclick="openLightbox('images/Me/27yrsold.jpg', '27 Years Old')">
+                <img src="images/Me/27yrsold.jpg" alt="27 years old">
+                <div class="photo-caption">27 Years Old</div>
+            </div>
+
+            <div class="photo-card" onclick="openLightbox('images/Me/26yrsold.jpg', '26 Years Old')">
+                <img src="images/Me/26yrsold.jpg" alt="26 years old">
+                <div class="photo-caption">26 Years Old</div>
+            </div>
+
+            <div class="photo-card" onclick="openLightbox('images/Me/25yrsold.jpg', '25 Years Old')">
+                <img src="images/Me/25yrsold.jpg" alt="25 years old">
+                <div class="photo-caption">25 Years Old</div>
+            </div>
+
+            <div class="photo-card" onclick="openLightbox('images/Me/24yrsold.jpg', '24 Years Old')">
+                <img src="images/Me/24yrsold.jpg" alt="24 years old">
+                <div class="photo-caption">24 Years Old</div>
+            </div>
+
+            <div class="photo-card" onclick="openLightbox('images/Me/23yrsold.jpg', '23 Years Old')">
+                <img src="images/Me/23yrsold.jpg" alt="23 years old">
+                <div class="photo-caption">23 Years Old</div>
+            </div>
+
+            <div class="photo-card" onclick="openLightbox('images/Me/22yrsold.jpg', '22 Years Old')">
+                <img src="images/Me/22yrsold.jpg" alt="22 years old">
+                <div class="photo-caption">22 Years Old</div>
+            </div>
+
+            <div class="photo-card" onclick="openLightbox('images/Me/21yrsold.jpg', '21 Years Old')">
+                <img src="images/Me/21yrsold.jpg" alt="21 years old">
+                <div class="photo-caption">21 Years Old</div>
+            </div>
+
+            <div class="photo-card" onclick="openLightbox('images/Me/20yrsold.jpg', '20 Years Old')">
+                <img src="images/Me/20yrsold.jpg" alt="20 years old">
+                <div class="photo-caption">20 Years Old</div>
+            </div>
+
+            <div class="photo-card" onclick="openLightbox('images/Me/19yrsold.jpg', '19 Years Old')">
+                <img src="images/Me/19yrsold.jpg" alt="19 years old">
+                <div class="photo-caption">19 Years Old</div>
+            </div>
+
+            <div class="photo-card" onclick="openLightbox('images/Me/18yrsold.jpg', '18 Years Old')">
+                <img src="images/Me/18yrsold.jpg" alt="18 years old">
+                <div class="photo-caption">18 Years Old</div>
+            </div>
+
+            <div class="photo-card" onclick="openLightbox('images/Me/17yrsold.jpg', '17 Years Old')">
+                <img src="images/Me/17yrsold.jpg" alt="17 years old">
+                <div class="photo-caption">17 Years Old</div>
+            </div>
+
+            <!-- Extra Moments -->
+            <div class="photo-card" onclick="openLightbox('images/Me/6.jpg', 'Cosplay Moment')">
+                <img src="images/Me/6.jpg" alt="Cosplay Moment">
+                <div class="photo-caption">Cosplay Moment</div>
+            </div>
+
+            <div class="photo-card" onclick="openLightbox('images/Me/3.jpg', 'Graduation Milestone')">
+                <img src="images/Me/3.jpg" alt="Graduation Milestone">
 
             <!-- Add or replace with your other image filenames inside images/ -->
             <div class="photo-card" onclick="openLightbox('images/photo2.jpg', 'Add your caption here')">
