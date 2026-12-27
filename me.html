@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | Ederlyn Claud Sarmiento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fffdf5;
+            color: #3b2824;
+            line-height: 1.6;
+        }
+
+        /* Header / Navigation */
+        header {
+            background-color: #3b2824;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            color: #fbd42d;
+            font-weight: 700;
+            font-size: 1.5rem;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .back-btn {
+            color: #3b2824;
+            background-color: #fbd42d;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        /* Hero Profile Section */
+        .profile-hero {
+            background: linear-gradient(135deg, #ffe042 0%, #fbd42d 100%);
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .avatar-circle {
+            width: 190px;
+            height: 190px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            border: 6px solid #3b2824;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(59, 40, 36, 0.2);
+        }
+
+        .avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: #3b2824;
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            font-size: 1rem;
+            color: #4f3732;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Content Container */
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(59, 40, 36, 0.06);
+            border-top: 4px solid #fbd42d;
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #3b2824;
+            display: inline-block;
+            border-bottom: 3px solid #fbd42d;
+            padding-bottom: 4px;
+        }
+
+        .card p {
+            margin-bottom: 12px;
+            font-size: 0.98rem;
+            color: #4a3b38;
+        }
+
+        /* Highlights / Tags */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .tag {
+            background-color: #fff6cc;
+            color: #3b2824;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid #fbd42d;
+        }
+
+        /* Timeline / Journey */
+        .journey-item {
+            margin-bottom: 18px;
+            padding-left: 15px;
+            border-left: 3px solid #fbd42d;
+        }
+
+        .journey-item h3 {
+            font-size: 1.05rem;
+            color: #3b2824;
+        }
+
+        .journey-item span {
+            font-size: 0.85rem;
+            color: #7c6864;
+        }
+
+        /* Action Buttons */
+        .actions {
+            text-align: center;
+            margin: 35px 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 26px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background-color: #3b2824;
+            color: #fbd42d;
+        }
+
+        .btn-primary:hover {
+            background-color: #523934;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #3b2824;
+            border: 2px solid #3b2824;
+        }
+
+        .btn-secondary:hover {
+            background-color: #3b2824;
+            color: #fbd42d;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #3b2824;
+            color: #fbd42d;
+            font-size: 0.85rem;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">ECS</a>
+        <a href="index.html" class="back-btn">&larr; Back to Home</a>
+    </header>
+
+    <section class="profile-hero">
+        <div class="avatar-circle">
+            <img src="images/Eds.jpg" alt="Ederlyn Claud Sarmiento">
+        </div>
+        <h1>Ederlyn Claud Sarmiento</h1>
+        <p class="tagline">Educator • Tech Enthusiast • Creative Thinker<br>Bridging Information Systems, Art, and Innovation</p>
+    </section>
+
+    <main class="container">
+        <div class="card">
+            <h2>My Story</h2>
+            <p>
+                Hello! I hold a Bachelor's degree in Information Systems and have a deep passion for blending technology, art, and innovation to inspire learners.
+            </p>
+            <p>
+                From building foundational tech skills in the Philippines to teaching in classrooms in Thailand, my goal has always been to make learning fun, accessible, and meaningful for every student.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Journey & Highlights</h2>
+            <div class="journey-item">
+                <h3>Educator in Thailand &amp; the Philippines</h3>
+                <span>Classroom Innovation &amp; Technology Integration</span>
+                <p>Designing interactive lessons that help students build confidence in digital literacy, creativity, and problem-solving.</p>
+            </div>
+            <div class="journey-item">
+                <h3>Bachelor's Degree in Information Systems</h3>
+                <span>Technology &amp; Systems Background</span>
+                <p>Strong foundation in web development, software systems, and translating technical concepts into everyday tools.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Passions &amp; Interests</h2>
+            <div class="tags">
+                <span class="tag">Education</span>
+                <span class="tag">Web Development</span>
+                <span class="tag">Information Systems</span>
+                <span class="tag">Art &amp; Design</span>
+                <span class="tag">EdTech Innovation</span>
+                <span class="tag">Creative Learning</span>
+            </div>
+        </div>
+
+        <div class="actions">
+            <a href="index.html#contact" class="btn btn-primary">Let's Connect</a>
+            <a href="web.html" class="btn btn-secondary">View Web Portfolio</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Ederlyn Claud Sarmiento | ECS</p>
+    </footer>
+
+</body>
+</html>
