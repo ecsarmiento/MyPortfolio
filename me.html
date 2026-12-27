@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Me | Ederlyn Claud Sarmiento</title>
+    <title>Gallery | Ederlyn Claud Sarmiento</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
@@ -57,149 +57,111 @@
             opacity: 0.9;
         }
 
-        /* Hero Profile Section */
-        .profile-hero {
+        /* Hero Banner */
+        .gallery-hero {
             background: linear-gradient(135deg, #ffe042 0%, #fbd42d 100%);
-            padding: 50px 20px;
+            padding: 40px 20px;
             text-align: center;
         }
 
-        .avatar-circle {
-            width: 190px;
-            height: 190px;
-            margin: 0 auto 20px;
-            border-radius: 50%;
-            border: 6px solid #3b2824;
-            overflow: hidden;
-            box-shadow: 0 10px 25px rgba(59, 40, 36, 0.2);
-        }
-
-        .avatar-circle img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .profile-hero h1 {
+        .gallery-hero h1 {
             font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
+            font-size: 2.3rem;
             color: #3b2824;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
-        .tagline {
-            font-size: 1rem;
+        .gallery-hero p {
+            font-size: 0.98rem;
             color: #4f3732;
-            max-width: 600px;
-            margin: 0 auto;
         }
 
-        /* Main Content Container */
+        /* Photo Grid */
         .container {
-            max-width: 850px;
-            margin: 40px auto;
+            max-width: 1100px;
+            margin: 35px auto;
             padding: 0 20px;
         }
 
-        .card {
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .photo-card {
             background: #ffffff;
-            border-radius: 16px;
-            padding: 30px;
-            margin-bottom: 25px;
-            box-shadow: 0 5px 15px rgba(59, 40, 36, 0.06);
-            border-top: 4px solid #fbd42d;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(59, 40, 36, 0.08);
+            border: 3px solid transparent;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            cursor: pointer;
         }
 
-        .card h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.6rem;
-            margin-bottom: 15px;
-            color: #3b2824;
-            display: inline-block;
-            border-bottom: 3px solid #fbd42d;
-            padding-bottom: 4px;
+        .photo-card:hover {
+            transform: translateY(-5px);
+            border-color: #fbd42d;
+            box-shadow: 0 10px 24px rgba(59, 40, 36, 0.14);
         }
 
-        .card p {
-            margin-bottom: 12px;
-            font-size: 0.98rem;
-            color: #4a3b38;
+        .photo-card img {
+            width: 100%;
+            height: 290px;
+            object-fit: cover;
+            display: block;
         }
 
-        /* Highlights / Tags */
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 10px;
-        }
-
-        .tag {
-            background-color: #fff6cc;
-            color: #3b2824;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            border: 1px solid #fbd42d;
-        }
-
-        /* Timeline / Journey */
-        .journey-item {
-            margin-bottom: 18px;
-            padding-left: 15px;
-            border-left: 3px solid #fbd42d;
-        }
-
-        .journey-item h3 {
-            font-size: 1.05rem;
-            color: #3b2824;
-        }
-
-        .journey-item span {
-            font-size: 0.85rem;
-            color: #7c6864;
-        }
-
-        /* Action Buttons */
-        .actions {
+        .photo-caption {
+            padding: 12px 15px;
             text-align: center;
-            margin: 35px 0;
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 26px;
-            border-radius: 30px;
-            text-decoration: none;
+            font-size: 0.9rem;
             font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.2s ease;
-        }
-
-        .btn-primary {
-            background-color: #3b2824;
-            color: #fbd42d;
-        }
-
-        .btn-primary:hover {
-            background-color: #523934;
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            background-color: transparent;
             color: #3b2824;
-            border: 2px solid #3b2824;
+            background-color: #ffffff;
         }
 
-        .btn-secondary:hover {
-            background-color: #3b2824;
+        /* Lightbox Popup */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(30, 20, 18, 0.92);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            flex-direction: column;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 92%;
+            max-height: 80vh;
+            border-radius: 10px;
+            border: 4px solid #fbd42d;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox-caption {
             color: #fbd42d;
+            margin-top: 12px;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            color: #fbd42d;
+            font-size: 2.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
         }
 
         /* Footer */
@@ -209,7 +171,7 @@
             background-color: #3b2824;
             color: #fbd42d;
             font-size: 0.85rem;
-            margin-top: 40px;
+            margin-top: 50px;
         }
     </style>
 </head>
@@ -220,60 +182,73 @@
         <a href="index.html" class="back-btn">&larr; Back to Home</a>
     </header>
 
-    <section class="profile-hero">
-        <div class="avatar-circle">
-            <img src="images/Eds.jpg" alt="Ederlyn Claud Sarmiento">
-        </div>
-        <h1>Ederlyn Claud Sarmiento</h1>
-        <p class="tagline">Educator • Tech Enthusiast • Creative Thinker<br>Bridging Information Systems, Art, and Innovation</p>
+    <section class="gallery-hero">
+        <h1>Me &amp; Moments</h1>
+        <p>A collection of my snapshots, memories, and favorite shots.</p>
     </section>
 
     <main class="container">
-        <div class="card">
-            <h2>My Story</h2>
-            <p>
-                Hello! I hold a Bachelor's degree in Information Systems and have a deep passion for blending technology, art, and innovation to inspire learners.
-            </p>
-            <p>
-                From building foundational tech skills in the Philippines to teaching in classrooms in Thailand, my goal has always been to make learning fun, accessible, and meaningful for every student.
-            </p>
-        </div>
+        <div class="gallery-grid">
 
-        <div class="card">
-            <h2>Journey & Highlights</h2>
-            <div class="journey-item">
-                <h3>Educator in Thailand &amp; the Philippines</h3>
-                <span>Classroom Innovation &amp; Technology Integration</span>
-                <p>Designing interactive lessons that help students build confidence in digital literacy, creativity, and problem-solving.</p>
+            <!-- Main Profile Photo -->
+            <div class="photo-card" onclick="openLightbox('images/Eds.jpg', 'Ederlyn Claud Sarmiento')">
+                <img src="images/Eds.jpg" alt="Ederlyn Claud Sarmiento">
+                <div class="photo-caption">Hello, I'm Edz!</div>
             </div>
-            <div class="journey-item">
-                <h3>Bachelor's Degree in Information Systems</h3>
-                <span>Technology &amp; Systems Background</span>
-                <p>Strong foundation in web development, software systems, and translating technical concepts into everyday tools.</p>
-            </div>
-        </div>
 
-        <div class="card">
-            <h2>Passions &amp; Interests</h2>
-            <div class="tags">
-                <span class="tag">Education</span>
-                <span class="tag">Web Development</span>
-                <span class="tag">Information Systems</span>
-                <span class="tag">Art &amp; Design</span>
-                <span class="tag">EdTech Innovation</span>
-                <span class="tag">Creative Learning</span>
+            <!-- Add or replace with your other image filenames inside images/ -->
+            <div class="photo-card" onclick="openLightbox('images/photo2.jpg', 'Add your caption here')">
+                <img src="images/photo2.jpg" alt="Photo 2">
+                <div class="photo-caption">Moment 2</div>
             </div>
-        </div>
 
-        <div class="actions">
-            <a href="index.html#contact" class="btn btn-primary">Let's Connect</a>
-            <a href="web.html" class="btn btn-secondary">View Web Portfolio</a>
+            <div class="photo-card" onclick="openLightbox('images/photo3.jpg', 'Add your caption here')">
+                <img src="images/photo3.jpg" alt="Photo 3">
+                <div class="photo-caption">Moment 3</div>
+            </div>
+
+            <div class="photo-card" onclick="openLightbox('images/photo4.jpg', 'Add your caption here')">
+                <img src="images/photo4.jpg" alt="Photo 4">
+                <div class="photo-caption">Moment 4</div>
+            </div>
+
+            <div class="photo-card" onclick="openLightbox('images/photo5.jpg', 'Add your caption here')">
+                <img src="images/photo5.jpg" alt="Photo 5">
+                <div class="photo-caption">Moment 5</div>
+            </div>
+
+            <div class="photo-card" onclick="openLightbox('images/photo6.jpg', 'Add your caption here')">
+                <img src="images/photo6.jpg" alt="Photo 6">
+                <div class="photo-caption">Moment 6</div>
+            </div>
+
         </div>
     </main>
+
+    <!-- Full-screen Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <span class="close-lightbox" onclick="closeLightbox(event)">&times;</span>
+        <img id="lightbox-img" src="" alt="Preview">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
 
     <footer>
         <p>&copy; 2026 Ederlyn Claud Sarmiento | ECS</p>
     </footer>
+
+    <script>
+        function openLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox').classList.add('active');
+        }
+
+        function closeLightbox(event) {
+            if (event.target.id === 'lightbox' || event.target.classList.contains('close-lightbox')) {
+                document.getElementById('lightbox').classList.remove('active');
+            }
+        }
+    </script>
 
 </body>
 </html>
