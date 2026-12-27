@@ -498,19 +498,16 @@
             lightbox.classList.remove('active');
             lightbox.setAttribute('aria-hidden', 'true');
         }
-
         function showPrev() {
             if (!currentList.length) return;
             currentIndex = (currentIndex - 1 + currentList.length) % currentList.length;
             openLightbox(currentIndex);
         }
-
         function showNext() {
             if (!currentList.length) return;
             currentIndex = (currentIndex + 1) % currentList.length;
             openLightbox(currentIndex);
         }
-
         lightboxClose.addEventListener('click', closeLightbox);
         lightboxPrev.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -523,7 +520,6 @@
         lightbox.addEventListener('click', (e) => {
             if (e.target === lightbox) closeLightbox();
         });
-
         // Keyboard navigation
         document.addEventListener('keydown', (e) => {
             if (!lightbox.classList.contains('active')) return;
@@ -531,7 +527,6 @@
             if (e.key === 'ArrowLeft') showPrev();
             if (e.key === 'Escape') closeLightbox();
         });
-
         // Initial render
         renderGallery(artworks);
     </script>
