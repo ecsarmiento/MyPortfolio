@@ -233,9 +233,25 @@
     </div>
 
     <footer>
-        <p>&copy; 2026 Ederlyn Claud Sarmiento | ECS</p>
+        <p>© 2026 Ederlyn Sarmiento — Made with 💛 &amp; code!</p>
+        <p>Galatians 5:13</p>
+        <a href="privacy.html">Privacy Policy</a>
+        <p>&copy; 2026 Ederlyn Sarmiento. All rights reserved. Photos and portfolio content may not be copied or redistributed without permission.</p>
     </footer>
 
+    <script>
+            document.addEventListener('contextmenu', function (e) {
+            if (e.target.tagName === 'IMG') {
+            e.preventDefault();
+            }
+            });
+            document.addEventListener('dragstart', function (e) {
+            if (e.target.tagName === 'IMG') {
+            e.preventDefault();
+            }
+            });
+    </script>
+    
     <script>
         function openLightbox(src, caption) {
             document.getElementById('lightbox-img').src = src;
@@ -248,6 +264,7 @@
                 document.getElementById('lightbox').classList.remove('active');
             }
         }
+        
     </script>
 
 </body>
